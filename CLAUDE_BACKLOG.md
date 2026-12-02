@@ -5,7 +5,7 @@ GitHub: `MIHLab-Org/experience-machine-vr` (Quest VR edition; scheduled runs wor
 Dialogue: `Assets/Dialogue` (Yarn Spinner 3.x)
 
 **Current goal: Meta VR Start Developer Competition 2026. Deadline Tue Nov 18, 12:00 pm PST (aim to submit Nov 17).** Hard rule: the whole experience must be usable with hands only, no controller. Submission: APK in a release channel named "Competition" + invite URL, video under 3 minutes (headset or XR Simulator) on YouTube/Vimeo, Devpost form. Likely division: Adapted / Significantly Updated (project predates Sep 24). Rules: https://start-developer-competition-26.devpost.com/
-Until Nov 18, Track 0 comes first. Web-only work and new content are `parked` until after the contest. The web deploy workflow is paused (repo variable `WEBGL_DEPLOY_ENABLED`).
+Until Nov 18, Track 0 comes first. Web-only work and new content are `parked` until after the contest. The web deploy workflow is paused (repo variable `WEBGL_DEPLOY_ENABLED`). **2026-12-02: contest over; Jim un-parked Tracks 2, 3 and 2b (Tracks 4 and 6 stay parked).**
 
 How to read this file:
 - **Status**: `todo` · `doing` · `review` (Claude finished, Jim must check) · `done` · `blocked` · `parked` (not before the contest; runs skip it)
@@ -80,8 +80,8 @@ The goal: every philosopher walks with the player the way Socrates and the Chalm
 | P1 | done | jim | S | Decide the roster: which 2–3 philosophers stand in each area (Metaphysics, Epistemology, Value Theory), and which pairs should be able to hand off to each other. A rough list in this file is enough. | — | Roster table filled in below 2026-10-22: draft roster below (Claude), built from the areas and leads already in `RealityPlus_Map.yarn`, checked against PhilPapers and the SEP entries Jim named; handoffs E1-E8 each cite an SEP section. Jim: confirm or edit, then mark done. Confirmed by Jim 2026-10-22, adding Hume, Lewis, Mill and Gettier (N1-N4). |
 | P2 | done | auto | S | From the roster, write `Docs/layout-plan.md`: suggested distance between each connected pair, sized so the walk lasts about as long as the dialogue segment spoken during it (estimate words ÷ reading speed). | P1 | Plan lists every edge with a target distance in metres 2026-10-30 (interactive): `Docs/layout-plan.md`. Within-area ring radii 45-85 m (today ~7 m). Cross-area targets 45-90 m vs 188-718 m today: Jim to choose meeting points (recommended), full escort, or pulling the closest pairs in, during P3. |
 | P3 | todo | jim | M | Place the philosophers in the scene following the layout plan. | P2, W6 | All figures placed and reachable on the NavMesh |
-| P4 | parked | auto | S | Write a handoff dialogue node for ONE philosopher pair (first edge in the roster): the player's choice decides whether the walk continues to philosopher B or stays. Follows existing conventions in `technology.yarn`. No copyrighted text. | W3, P1, Y1 | Node added in its own `.yarn` file; passes Y1 validation |
-| P5 | parked | auto | S | Repeat P4 for the next edge in the roster. (A run copies this row for each remaining edge.) | P4 | — |
+| P4 | todo | auto | S | Write a handoff dialogue node for ONE philosopher pair (first edge in the roster): the player's choice decides whether the walk continues to philosopher B or stays. Follows existing conventions in `technology.yarn`. No copyrighted text. | W3, P1, Y1 | Node added in its own `.yarn` file; passes Y1 validation |
+| P5 | todo | auto | S | Repeat P4 for the next edge in the roster. (A run copies this row for each remaining edge.) | P4 | — |
 
 ## Track 3 — Carryable map / study-guide notebook (issue #3)
 
@@ -89,12 +89,12 @@ Students' assignments cited the examples used in the game, so the map should dou
 
 | ID | Status | Who | Size | Task | Depends on | Done when |
 |---|---|---|---|---|---|---|
-| M1 | parked | auto | S | Write `LocationRegistry` ScriptableObject: areas, philosophers, positions, and the example/thought experiment each one discusses. This is the single source of truth the map and walk system both read. | P1 | Script + one sample asset definition in a comment |
-| M2 | parked | auto | S | Write `MapUI.cs`: toggle with **M** (and a mobile button), a static top-down map image, pins generated from the registry, "you are here" marker, pins greyed until the philosopher has been met. | M1 | Script compiles in principle; setup steps in `Docs/how-to-add-map.md` |
-| M3 | parked | auto | S | Add a notebook panel: tapping a met philosopher's pin shows the examples and questions from that conversation (pulled from Yarn variables set during dialogue). | M2 | Panel script + list of Yarn variables each node must set |
-| M4 | parked | jim | S | Decide fast travel: none / only to places already visited / anywhere. (Fast travel to anywhere removes the walk as reward; visited-only keeps it.) | — | Decision written here |
-| M5 | parked | jim | S | In Unity: capture or draw the map image, create the registry asset, wire up the UI. | M3 | Map opens in play mode |
-| M6 | parked | auto | S | Write a "notebook export" feature: one button that copies the notebook as plain text so students can paste it into their notes. | M3 | — |
+| M1 | todo | auto | S | Write `LocationRegistry` ScriptableObject: areas, philosophers, positions, and the example/thought experiment each one discusses. This is the single source of truth the map and walk system both read. | P1 | Script + one sample asset definition in a comment |
+| M2 | todo | auto | S | Write `MapUI.cs`: toggle with **M** (and a mobile button), a static top-down map image, pins generated from the registry, "you are here" marker, pins greyed until the philosopher has been met. | M1 | Script compiles in principle; setup steps in `Docs/how-to-add-map.md` |
+| M3 | todo | auto | S | Add a notebook panel: tapping a met philosopher's pin shows the examples and questions from that conversation (pulled from Yarn variables set during dialogue). | M2 | Panel script + list of Yarn variables each node must set |
+| M4 | todo | jim | S | Decide fast travel: none / only to places already visited / anywhere. (Fast travel to anywhere removes the walk as reward; visited-only keeps it.) | — | Decision written here |
+| M5 | todo | jim | S | In Unity: capture or draw the map image, create the registry asset, wire up the UI. | M3 | Map opens in play mode |
+| M6 | todo | auto | S | Write a "notebook export" feature: one button that copies the notebook as plain text so students can paste it into their notes. | M3 | — |
 
 ## Track 2b — New philosophers from the SEP check (issue #2)
 
@@ -102,11 +102,11 @@ New dialogue goes in its own file, `Assets/Dialogue/SEP_Additions.yarn`, so Jim'
 
 | ID | Status | Who | Size | Task | Depends on | Done when |
 |---|---|---|---|---|---|---|
-| N1 | parked | auto | S | `Talk_Hume` in `SEP_Additions.yarn`: causation as constant conjunction, no impression of substance, doubts about metaphysics (SEP Metaphysics §2.3, §3.4, §5). Ends with the E9 handoff choice (-> Lewis) using W3's `<<handoff>>`, or a `TODO(handoff)` comment if W3 isn't done. | Y1 | Node passes Y1; one line in Jim's `Menu_Metaphysics` is listed for Jim to add (runs don't edit his file) |
-| N2 | parked | auto | S | `Talk_Lewis`: modal realism and counterfactual causation (SEP Metaphysics §3.1, §3.4), tied to the simulation argument for the Probability area. E10 handoff (-> Leibniz). | Y1 | As N1, for `Menu_Probability` |
-| N3 | parked | auto | S | `Talk_Mill`: higher and lower pleasures, pushing back on Bentham and on the experience machine (SEP Value Theory §2.2). E12 handoff (-> Moore). | Y1 | As N1, for `Menu_WellBeing` |
-| N4 | parked | auto | S | `Talk_Gettier`: a Gettier case built from in-game events (for example, a true belief about where Socrates is, reached by luck). E11 handoff (-> Plato). | Y1 | As N1, for `Menu_Epistemology` |
-| N5 | parked | jim | S | Add the four NPCs to the scene (PhilosopherNPC with `startNode` Talk_Hume etc.) during P3 placement, add the menu lines from N1-N4, then play-test. | N1-N4, C2 | All four reachable and talking in play mode |
+| N1 | todo | auto | S | `Talk_Hume` in `SEP_Additions.yarn`: causation as constant conjunction, no impression of substance, doubts about metaphysics (SEP Metaphysics §2.3, §3.4, §5). Ends with the E9 handoff choice (-> Lewis) using W3's `<<handoff>>`, or a `TODO(handoff)` comment if W3 isn't done. | Y1 | Node passes Y1; one line in Jim's `Menu_Metaphysics` is listed for Jim to add (runs don't edit his file) |
+| N2 | todo | auto | S | `Talk_Lewis`: modal realism and counterfactual causation (SEP Metaphysics §3.1, §3.4), tied to the simulation argument for the Probability area. E10 handoff (-> Leibniz). | Y1 | As N1, for `Menu_Probability` |
+| N3 | todo | auto | S | `Talk_Mill`: higher and lower pleasures, pushing back on Bentham and on the experience machine (SEP Value Theory §2.2). E12 handoff (-> Moore). | Y1 | As N1, for `Menu_WellBeing` |
+| N4 | todo | auto | S | `Talk_Gettier`: a Gettier case built from in-game events (for example, a true belief about where Socrates is, reached by luck). E11 handoff (-> Plato). | Y1 | As N1, for `Menu_Epistemology` |
+| N5 | todo | jim | S | Add the four NPCs to the scene (PhilosopherNPC with `startNode` Talk_Hume etc.) during P3 placement, add the menu lines from N1-N4, then play-test. | N1-N4, C2 | All four reachable and talking in play mode |
 
 ## Track 2c — Bodies for the philosophers, reusing existing models (issue #2)
 
