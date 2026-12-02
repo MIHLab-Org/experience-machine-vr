@@ -1,0 +1,41 @@
+// =====================================================================
+// HANDOFF E1: Descartes -> Elisabeth of Bohemia  (backlog P4, roster edge E1)
+// Shared question: how can an immaterial mind move a body?
+// SEP basis: Metaphysics §3.5 (the mental and the physical).
+//
+// The player's choice decides whether the walk continues to Elisabeth
+// (Philosophy of Mind grove) or stays with Descartes in Epistemology.
+// All lines are paraphrase; nothing is quoted from Reality+ or from the
+// Descartes-Elisabeth letters.
+//
+// This file changes no other dialogue. To use it, Jim adds ONE line himself:
+//   in Descartes_Deepfake (RealityPlus_Map.yarn), change the last line
+//   `<<jump Done_Epistemology>>` to `<<jump Handoff_Descartes_Elisabeth>>`.
+//   ("Stay" still ends in Done_Epistemology, so nothing is lost.)
+//
+// UNITY HOOKS
+//   <<handoff "Elisabeth">> (YarnWalkCommands, W3) needs Descartes to be a
+//   PhilosopherWalker (MIHLab > Convert selected NPC to Walker) and Elisabeth to be
+//   findable by that name: her Philosopher Id, or a GameObject name that contains
+//   "Elisabeth". On arrival $came_from is set to "Descartes" (declared once in
+//   ChurchFathers.yarn, so it is not declared again here) and her entry node runs
+//   (Talk_Elisabeth, unless her walker has another Join Node).
+// =====================================================================
+
+title: Handoff_Descartes_Elisabeth
+position: 10614,1377
+tags: npc handoff
+area: Epistemology
+speaker: Descartes
+---
+Descartes: One more thing before you go. I told you the thinking self was my one sure foothold.
+Descartes: But I also said that self has no size, no shape, no place. It is pure thought.
+Descartes: A princess wrote to me with a question I never answered to her satisfaction. If thought takes up no space, how does it push a body around?
+Descartes: She is in the Philosophy of Mind grove, not far from here. Do you want to put the question to her?
+-> Yes. Walk me to Elisabeth.
+    Descartes: Then come. I warn you, she is sharper than I was ready for. Tell her the simulation has not made the puzzle go away.
+    <<handoff "Elisabeth">>
+-> No. I'd rather stay with knowledge for now.
+    Descartes: Fair. Doubt is enough work for one afternoon. The question will keep, and so will she.
+    <<jump Done_Epistemology>>
+===
