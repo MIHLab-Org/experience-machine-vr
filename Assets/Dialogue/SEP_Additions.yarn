@@ -1,0 +1,91 @@
+// =====================================================================
+// SEP ADDITIONS  (backlog Track 2b: new philosophers from the SEP check)
+// Each new philosopher gets one Talk_ node here, so Jim's RealityPlus_Map.yarn
+// is never altered. All lines are paraphrase; nothing is quoted from Reality+,
+// from the SEP, or from any translation of the philosophers' own works.
+//
+//   Talk_Hume     N1  Metaphysics grove. SEP Metaphysics §2.3, §3.4, §5.
+//                     Ends with roster edge E9 (Hume -> Lewis).
+//   (Talk_Lewis N2, Talk_Mill N3 and Talk_Gettier N4 will be added below.)
+//
+// JIM: ONE LINE TO ADD (runs don't edit your file)
+//   In Menu_Metaphysics (RealityPlus_Map.yarn), before "-> Return to Socrates.", add:
+//     -> David Hume, on causes, habits, and whether metaphysics can be done at all.
+//         <<jump Talk_Hume>>
+//   (Heim's opening line there says "Three of us"; with Hume it is four.)
+//
+// UNITY HOOKS
+//   Talk_Hume is the Start Node of the Hume NPC (placed in task N5; name the
+//   GameObject or Philosopher Id "Hume").
+//   <<handoff "Lewis">> (YarnWalkCommands, W3) needs Hume to be a PhilosopherWalker
+//   (MIHLab > Convert selected NPC to Walker) and a Lewis NPC findable by the name
+//   "Lewis". Lewis arrives with N2/N5; until then, choose "stay" when play-testing.
+//   $came_from is declared once in ChurchFathers.yarn, so it is not declared here.
+//   $met_hume is the map pin variable (LocationRegistry metVariable: $met_hume).
+// =====================================================================
+
+title: Talk_Hume
+position: 7800,1602
+tags: npc sep
+area: Metaphysics
+speaker: Hume
+---
+<<declare $met_hume = false>>
+<<declare $hume_causation = "">>
+<<if $came_from != "" and not $met_hume>>
+    Hume: {$came_from} sent you over? Good. I am easier company than my reputation.
+<<endif>>
+<<set $met_hume to true>>
+Hume: Pick up that stone and let it go. It falls. Now tell me: did you see the stone being MADE to fall?
+-> Yes. Gravity pulled it down.
+    <<set $hume_causation to "force">>
+    Hume: You saw a stone, then a stone lower down. Where in that picture is the pulling? Point to it.
+    Hume: I have looked for years. I find one event, then another, never the tie between them.
+-> No. I only saw it move, then land.
+    <<set $hume_causation to "sequence">>
+    Hume: Exactly my report. Every time I look for the necessity, I find only one thing after another.
+-> I cannot answer that without knowing the physics.
+    <<set $hume_causation to "physics">>
+    Hume: The physics will give you a law: whenever this, then that. A better list of what follows what. Still no glimpse of the push itself.
+Hume: Here is my suggestion. You have seen stones fall a thousand times, always the same way. That steady pairing is all you ever observe.
+Hume: Your mind, trained by the habit, expects the next stone to fall. Then it paints that expectation onto the world and calls it a cause.
+Hume: Now think of where you are standing. In a simulation, one line of code runs, then another. Is the connection there any more visible than in your stone?
+-> In code, the connection is real. The program makes one step follow the other.
+    Hume: Then you have found a place where causes are written down. But you still only see the output change. You trust the code the way you trusted the stone.
+-> No. In code I would still only see one state, then the next.
+    Hume: Then a simulated world and a physical one are alike in this. Neither shows you more than the pairing.
+Hume: The same thing happens when I look for a "substance" under a thing's qualities. I find colour, weight, a smell, a shape. I never meet the thing holding them together.
+Hume: And when I look inward for my self, I catch only a thought, a feeling, a memory, one after another. A bundle, not an owner.
+-> Then what is left for metaphysics to study?
+    Hume: Two honest kinds of inquiry. Relations of ideas, as in mathematics. And matters of fact, tested by experience.
+    Hume: A book that does neither, that promises the hidden nature of things beyond any experience, deserves our doubt. Chalmers would say his checklist for reality stays on the experience side. I would want to check.
+-> Maybe the bundle is the self, and that is enough.
+    Hume: I find that view tempting myself on good days. Heim might tell you a virtual world is real enough on the same terms: if it holds together, it counts.
+-> Maybe this doubt is just a bad habit of yours.
+    Hume: Ha. It may be. Notice, though, that you just explained my doubt by a habit. You are already halfway to my view.
+<<jump Handoff_Hume_Lewis>>
+===
+
+// ---------------------------------------------------------------------
+// HANDOFF E9: Hume -> Lewis  (roster edge E9)
+// Shared question: is causation just constant conjunction, or counterfactual
+// dependence? SEP basis: Metaphysics §3.4.
+// ---------------------------------------------------------------------
+
+title: Handoff_Hume_Lewis
+position: 7800,1902
+tags: npc handoff sep
+area: Metaphysics
+speaker: Hume
+---
+Hume: One more thing. I once said a cause is something followed by another thing, like the stone and the fall.
+Hume: And I added, almost in passing, that if the first had not happened, the second would not have either.
+Hume: Two centuries later a man named David Lewis took that second remark and built a whole theory on it, with other possible worlds to say what "would have" means.
+Hume: He works in the Probability grove, with the simulation argument people. Shall I take you to him?
+-> Yes. Walk me to Lewis.
+    Hume: Then come along. Ask him whether a world that never happened can be as real as this one. I would like to hear the answer.
+    <<handoff "Lewis">>
+-> No. I'd rather stay in Metaphysics for now.
+    Hume: Fair enough. Habits take time to form, even good ones. He will still be there.
+    <<jump Done_Metaphysics>>
+===
